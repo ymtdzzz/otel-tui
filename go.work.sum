@@ -961,6 +961,7 @@ github.com/IBM/sarama v1.43.1 h1:Z5uz65Px7f4DhI/jQqEm/tV9t8aU+JUdTyW/K/fCXpA=
 github.com/IBM/sarama v1.43.1/go.mod h1:GG5q1RURtDNPz8xxJs3mgX6Ytak8Z9eLhAkJPObe2xE=
 github.com/KimMachineGun/automemlimit v0.7.5 h1:RkbaC0MwhjL1ZuBKunGDjE/ggwAX43DwZrJqVwyveTk=
 github.com/KimMachineGun/automemlimit v0.7.5/go.mod h1:QZxpHaGOQoYvFhv/r4u3U0JTC2ZcOwbSr11UZF46UBM=
+github.com/KimMachineGun/automemlimit v1.0.0/go.mod h1:n+BSXxQWDFS1DKh67Rqo0lgTsowsg6x65ak5uyngML0=
 github.com/Masterminds/goutils v1.1.1 h1:5nUrii3FMTL5diU80unEVvNevw1nH4+ZV4DSLVJLSYI=
 github.com/Masterminds/goutils v1.1.1/go.mod h1:8cTjp+g8YejhMuvIA5y2vz3BpJxksy863GQaJW2MFNU=
 github.com/Masterminds/sprig/v3 v3.2.3 h1:eL2fZNezLomi0uOLqjQoN6BfsDD+fyLtgbJMAj9n6YA=
@@ -1100,9 +1101,11 @@ github.com/go-openapi/runtime v0.29.4/go.mod h1:K0k/2raY6oqXJnZAgWJB2i/12QKrhUKp
 github.com/go-openapi/runtime v0.33.0/go.mod h1:+rsupH3+TFKqmFysqkmgBOTxpVJV8eV+j9myvvea2Xw=
 github.com/go-openapi/runtime v0.33.2 h1:HSxskMs0WmpCdQvBWVxHt2t2mXMwn8DDav3VtVidwig=
 github.com/go-openapi/runtime v0.33.2/go.mod h1:NQpSLiIsEAIpZDEs6xUrhjm6ZiQh85X8bHKlqLPgNP8=
+github.com/go-openapi/runtime v0.33.3/go.mod h1:57crQFXXnCtT68LuAd+NOELX5tSF4ZE1GFW3Z+r/KCk=
 github.com/go-openapi/runtime/server-middleware v0.33.0/go.mod h1:OQHTBqMGquJShXhPYQ62yAqDMtC1rYpsEwldNWjYKhA=
 github.com/go-openapi/runtime/server-middleware v0.33.2 h1:BVFjAaW4Jh/kZ4QSsgDrGzLuSuaKzSiyvappUFKxgUk=
 github.com/go-openapi/runtime/server-middleware v0.33.2/go.mod h1:E3mWY61/UgBJ5EUmKh+h6A1oQQdD1U4raowVMmPmQug=
+github.com/go-openapi/runtime/server-middleware v0.33.3/go.mod h1:dopwrwqIqXe4xWtovDZkkXJzYqKw+Ybmy7G/hIDUWKY=
 github.com/go-openapi/strfmt v0.26.1/go.mod h1:Zslk5VZPOISLwmWTMBIS7oiVFem1o1EI6zULY8Uer7Y=
 github.com/go-openapi/swag/jsonname v0.25.5/go.mod h1:jNqqikyiAK56uS7n8sLkdaNY/uq6+D2m2LANat09pKU=
 github.com/go-playground/locales v0.14.1 h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=
@@ -1253,6 +1256,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.164.1/go.mod h1:UM74cNbLS19qsO3H+sdFMZZMlJRtVaq3fsFhHCm/fD4=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.165.1 h1:+1ePaI3ThvDVhL/54QGRpPWRjj/hJZH1ylFe/Cy+tfw=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.165.1/go.mod h1:B4XAz1Tqo+YvuYvnS5EIfXtxXpzSAWdZpl9i0M4S+c0=
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.166.0/go.mod h1:34BjWVB3Qo74aEAaVkgW/mPis+pngAlAee06UuQOqn8=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal v0.153.0/go.mod h1:LaREyq9MLuwwS22V0yhCJrz9adzGYS6vVdvvUScrXyA=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog v0.153.0/go.mod h1:/4RXSXY8YZ9jOVu+JudovOLouQEUCHzV1Q2LZLA89D0=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics v0.153.0/go.mod h1:+qlIXDaBLIX+egj/okymUG88KSdAD8nIEHY8+tXt8+M=
@@ -1266,6 +1270,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.164.1/go.mod h1:XM3oVzeZKiVduUXsEAycjiCP0ryY1FgEIsh+RnlNoxs=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.165.1 h1:1gKRVAZjsh1vRtc4E+jAfGwJxMdqKwMTdXysNDb9IMY=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.165.1/go.mod h1:xy4S7fAV2DXynh3dKD/LcVUXLvKYjKlWqJGQ0StnVAo=
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.166.0/go.mod h1:xy4S7fAV2DXynh3dKD/LcVUXLvKYjKlWqJGQ0StnVAo=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.144.0/go.mod h1:7DIvSVvKNmj7464eCIzn+qiWfw8AxvGa1GHoHYfb7wg=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.146.0/go.mod h1:QSbqbATjPE3Az5oKBmtL2/VAOI1AcEjs3RWLkHS9YbM=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.151.0/go.mod h1:9zT9v0SNb3OVCpPywntWl8fWc9qhn7mqbsHrHrIIygE=
@@ -1276,6 +1281,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataprovi
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.164.1/go.mod h1:cTyGO5E6ubiTZ6GhAHh0M4oQJU575O+TEq3MNQwenAM=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.165.1 h1:+oajH2yX74f+1ifj0mGHfmh8SvtnPlDxQQG/Zgo4NVw=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.165.1/go.mod h1:+160FY4OTgaYaCL4TeeWKDQKuW0Pp5yQr86OIoRCosE=
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.166.0/go.mod h1:0bTcjYy5rcs2sK/gd0QDtflOmogQ36iHwFCqx218YZk=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/sharedcomponent v0.153.0/go.mod h1:xgcSKATE+OQ53Wv4037pe9tgIYVGl7AJdW3x2sB1zkA=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils v0.153.0/go.mod h1:iOTnPQXQwWrmPP/f6ucHjNnlDufMjD6FBJRrRT+PdJM=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog v0.153.0/go.mod h1:WPk+TO5edgL7AfWrHZP9gHn00YhB6VCunCmdeb87eNU=
@@ -1286,6 +1292,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.163
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.164.1/go.mod h1:S9Hp2MXTshAgLpoYsTHpXhZUOvoj3SkbasvJSsYNZ3g=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.165.1 h1:EonFOvN2L/lhGJH5V0rxPEhV2rM8rksCHqLQxQcUNQs=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.165.1/go.mod h1:pxbFuJu/iyUFmyRAK3ZQZ78JskCiNsAdq1giY4ZCrOg=
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.166.0/go.mod h1:EYHNFaocl4TzqJRhyYYBuUBt27/S3jaCcvDIZWW1XuQ=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza v0.153.0/go.mod h1:siSHcXU/H/Ekk8Q7U52ehoWOtn02bFUZru3piYnFEVc=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheus v0.153.0/go.mod h1:jLFqF0BJK6slTdAYvcXaOzAZGqbfA/f7jOhd5Hkx+qU=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin v0.153.0/go.mod h1:trk+x/Cq4tl2f2WUEHFFQeqVeQSEa1V65Ymlndqbz+k=
@@ -1578,6 +1585,7 @@ google.golang.org/genproto/googleapis/bytestream v0.0.0-20260311181403-84a4fc486
 google.golang.org/genproto/googleapis/bytestream v0.0.0-20260427160629-7cedc36a6bc4/go.mod h1:6TABGosqSqU2l1+fJ3jdvOYPPVryeKybxYF0cCZkTBE=
 google.golang.org/genproto/googleapis/bytestream v0.0.0-20260819154853-08b0e4226688 h1:WB5pUqu0aABRpqIQGXfhN7M3oD3tSyTFrJ7ivXANTK8=
 google.golang.org/genproto/googleapis/bytestream v0.0.0-20260819154853-08b0e4226688/go.mod h1:832FQwEl9OKXy5rHqEY2U7uF7Bg+Hs7Zo72IIq+dYZ4=
+google.golang.org/genproto/googleapis/bytestream v0.0.0-20261005182115-fad411399dd8/go.mod h1:RoCpRfcA27uTJ0TZb3Vyad8eLVakUKdLdV2yMdlm2+w=
 google.golang.org/genproto/googleapis/rpc v0.0.0-20251202230838-ff82c1b0f217/go.mod h1:7i2o+ce6H/6BluujYR+kqX3GKH+dChPTQU19wjRPiGk=
 google.golang.org/genproto/googleapis/rpc v0.0.0-20251213004720-97cd9d5aeac2/go.mod h1:7i2o+ce6H/6BluujYR+kqX3GKH+dChPTQU19wjRPiGk=
 google.golang.org/genproto/googleapis/rpc v0.0.0-20260226221140-a57be14db171/go.mod h1:4Hqkh8ycfw05ld/3BWL7rJOSfebL2Q+DVDeRgYgxUU8=
@@ -1596,6 +1604,7 @@ gopkg.in/telebot.v3 v3.3.8/go.mod h1:1mlbqcLTVSfK9dx7fdp+Nb5HZsy4LLPtpZTKmwhwtzM
 honnef.co/go/tools v0.1.3/go.mod h1:NgwopIslSNH47DimFoV78dnkksY2EFtX0ajyb3K/las=
 honnef.co/go/tools v0.8.1 h1:+JKf3xJ1ni4CwrhVg4/pqsfPGP6vNAXcKbMXJodYx3w=
 honnef.co/go/tools v0.8.1/go.mod h1:XA+OnlRA9EDh/ukGvXMNSZNKGwFQJ+5dER0ioUkOxks=
+honnef.co/go/tools v0.8.2/go.mod h1:xG1Q4n+mg3bKZrO6RWFA9jFlkqplflmDRHGeuexiLDs=
 k8s.io/gengo/v2 v2.0.0-20250604051438-85fd79dbfd9f/go.mod h1:EJykeLsmFC60UQbYJezXkEsG2FLrt0GPNkU5iK5GWxU=
 k8s.io/gengo/v2 v2.0.0-20250922181213-ec3ebc5fd46b h1:gMplByicHV/TJBizHd9aVEsTYoJBnnUAT5MHlTkbjhQ=
 k8s.io/gengo/v2 v2.0.0-20250922181213-ec3ebc5fd46b/go.mod h1:CgujABENc3KuTrcsdpGmrrASjtQsWCT7R99mEV4U/fM=
