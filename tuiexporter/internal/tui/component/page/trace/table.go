@@ -21,6 +21,9 @@ type table struct {
 	filter   *filter.Filter
 	detail   *detail
 	selected *telemetry.SpanData
+	// following is set while the table moves the selection to the row its
+	// selected item moved to. The item is the same, so the panes are left alone.
+	following bool
 }
 
 func newTable(
@@ -146,6 +149,9 @@ func (t *table) onSelectionChangedFunc() func(row, col int) {
 		if svcSpans := *t.store.GetFilteredSvcSpans(); row-1 < len(svcSpans) {
 			t.selected = svcSpans[row-1]
 		}
+		if t.following {
+			return
+		}
 		t.detail.update(spans)
 		log.Printf("selected row(original): %d", row)
 	}
@@ -168,6 +174,8 @@ func (t *table) onSpanAdded() {
 		return sd.Span.TraceID() == traceID && sd.GetServiceName() == svc
 	})
 	if row, _ := t.table.GetSelection(); idx >= 0 && row != idx+1 {
+		t.following = true
 		t.table.Select(idx+1, 0)
+		t.following = false
 	}
 }

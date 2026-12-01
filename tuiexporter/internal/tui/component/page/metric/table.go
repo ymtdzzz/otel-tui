@@ -22,6 +22,9 @@ type table struct {
 	detail     *detail
 	chart      *chart
 	selected   *telemetry.MetricData
+	// following is set while the table moves the selection to the row its
+	// selected item moved to. The item is the same, so the panes are left alone.
+	following bool
 }
 
 func newTable(
@@ -116,6 +119,9 @@ func (t *table) onSelectionChangedFunc() func(row, col int) {
 			return
 		}
 		t.selected = selected
+		if t.following {
+			return
+		}
 		t.detail.update(selected)
 		t.chart.update(selected)
 		log.Printf("selected row(original): %d", row)
@@ -131,6 +137,8 @@ func (t *table) onMetricAdded() {
 	}
 	idx := slices.Index(*t.store.GetFilteredMetrics(), t.selected)
 	if row, _ := t.table.GetSelection(); idx >= 0 && row != idx+1 {
+		t.following = true
 		t.table.Select(idx+1, 0)
+		t.following = false
 	}
 }

@@ -38,7 +38,7 @@ func sortSvcSpans(svcSpans SvcSpans, sortType SortType) {
 	case SORT_TYPE_NONE:
 		sortByTime(svcSpans, (*SpanData).sortTime)
 	case SORT_TYPE_LATENCY_DESC:
-		sort.SliceStable(svcSpans, func(i, j int) bool {
+		sort.Slice(svcSpans, func(i, j int) bool {
 			istart := svcSpans[i].Span.StartTimestamp().AsTime()
 			iend := svcSpans[i].Span.EndTimestamp().AsTime()
 			iduration := iend.Sub(istart)
@@ -48,7 +48,7 @@ func sortSvcSpans(svcSpans SvcSpans, sortType SortType) {
 			return iduration > jduration
 		})
 	case SORT_TYPE_LATENCY_ASC:
-		sort.SliceStable(svcSpans, func(i, j int) bool {
+		sort.Slice(svcSpans, func(i, j int) bool {
 			istart := svcSpans[i].Span.StartTimestamp().AsTime()
 			iend := svcSpans[i].Span.EndTimestamp().AsTime()
 			iduration := iend.Sub(istart)
