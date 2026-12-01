@@ -1,6 +1,6 @@
                                                                                < Traces | Metrics | Logs | Topology (beta) > (Tab to switch)                                                                                
 ╔═════════════════════════════════════════════════════════════Logs (o)═════════════════════════════════════════════════════════════╗┌──────────────────────────────────────Details (d)─────────────────────────────────────┐
-║Filter by service or body (/): 2                                                                                                  ║│Log                                                                                   │
+║Filter by service, body or @key=value (/): 2                                                                                      ║│Log                                                                                   │
 ║Trace ID                         Service Name Timestamp           Severity Event Name RawData                                     ║│└──Resource                                                                           │
 ║02000000000000000000000000000000 service-2    2022-10-21 07:10:02 INFO     N/A        log body 0-0-0-0                            ║│   ├──dropped attributes count: 1                                                     │
 ║02000000000000000000000000000000 service-2    2022-10-21 07:10:02 INFO     N/A        log body 0-0-0-1                            ║│   ├──schema url:                                                                     │

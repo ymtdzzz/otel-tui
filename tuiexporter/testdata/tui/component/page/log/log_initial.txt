@@ -1,6 +1,6 @@
                                                                                < Traces | Metrics | Logs | Topology (beta) > (Tab to switch)                                                                                
 ╔═════════════════════════════════════════════════════════════Logs (o)═════════════════════════════════════════════════════════════╗┌──────────────────────────────────────Details (d)─────────────────────────────────────┐
-║Filter by service or body (/):                                                                                                    ║│                                                                                      │
+║Filter by service, body or @key=value (/):                                                                                        ║│                                                                                      │
 ║Trace ID Service Name Timestamp Severity Event Name RawData                                                                       ║│                                                                                      │
 ║                                                                                                                                  ║│                                                                                      │
 ║                                                                                                                                  ║│                                                                                      │

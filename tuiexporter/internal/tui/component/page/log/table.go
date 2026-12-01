@@ -42,7 +42,7 @@ func newTable(
 
 	filter := filter.NewFilter(
 		commands,
-		"Filter by service or body (/): ",
+		"Filter by service, body or @key=value (/): ",
 		func(inputConfirmed string, _ telemetry.SortType) {
 			store.ApplyFilterLogs(inputConfirmed)
 		},
