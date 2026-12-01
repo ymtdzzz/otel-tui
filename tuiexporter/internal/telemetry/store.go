@@ -327,12 +327,17 @@ func (s *Store) ApplyFilterLogs(filter string) {
 		return
 	}
 
+	f := ParseFilter(filter)
 	for _, log := range s.logs {
 		sname := GetServiceNameFromResource(log.ResourceLog.Resource())
 		target := sname + " " + log.Log.Body().AsString()
-		if strings.Contains(target, filter) {
-			s.logsFiltered = append(s.logsFiltered, log)
+		if !strings.Contains(target, f.Text) {
+			continue
 		}
+		if !f.MatchAttributes(log.Log.Attributes(), log.ScopeLog.Scope().Attributes(), log.ResourceLog.Resource().Attributes()) {
+			continue
+		}
+		s.logsFiltered = append(s.logsFiltered, log)
 	}
 }
 
