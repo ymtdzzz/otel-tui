@@ -25,9 +25,6 @@ type table struct {
 	body            *body
 	resolvedLogBody string
 	selected        *telemetry.LogData
-	// following is set while the table moves the selection to the row its
-	// selected item moved to. The item is the same, so the panes are left alone.
-	following bool
 }
 
 func newTable(
@@ -136,13 +133,10 @@ func (t *table) onSelectionChangedFunc() func(row, col int) {
 			return
 		}
 		selected := t.store.GetFilteredLogByIdx(row - 1)
-		if selected == nil {
+		if selected == nil || selected == t.selected {
 			return
 		}
 		t.selected = selected
-		if t.following {
-			return
-		}
 		t.detail.update(selected)
 		log.Printf("selected row(original): %d", row)
 
@@ -160,8 +154,6 @@ func (t *table) onLogAdded() {
 	}
 	idx := slices.Index(*t.store.GetFilteredLogs(), t.selected)
 	if row, _ := t.table.GetSelection(); idx >= 0 && row != idx+1 {
-		t.following = true
 		t.table.Select(idx+1, 0)
-		t.following = false
 	}
 }

@@ -21,9 +21,6 @@ type table struct {
 	filter   *filter.Filter
 	detail   *detail
 	selected *telemetry.SpanData
-	// following is set while the table moves the selection to the row its
-	// selected item moved to. The item is the same, so the panes are left alone.
-	following bool
 }
 
 func newTable(
@@ -147,10 +144,12 @@ func (t *table) onSelectionChangedFunc() func(row, col int) {
 			return
 		}
 		if svcSpans := *t.store.GetFilteredSvcSpans(); row-1 < len(svcSpans) {
-			t.selected = svcSpans[row-1]
-		}
-		if t.following {
-			return
+			sd := svcSpans[row-1]
+			same := t.selected != nil && sameRow(sd, t.selected)
+			t.selected = sd
+			if same {
+				return
+			}
 		}
 		t.detail.update(spans)
 		log.Printf("selected row(original): %d", row)
@@ -158,8 +157,6 @@ func (t *table) onSelectionChangedFunc() func(row, col int) {
 }
 
 // onSpanAdded keeps the selected trace selected when the new traces sort in above it.
-// A row is a trace and service pair. Its span can change when a better service
-// root span arrives, so the row is matched by trace ID and service name.
 func (t *table) onSpanAdded() {
 	if t.detail.tree.GetRoot() == nil {
 		// Select the first data row (row 1), not the header (row 0)
@@ -169,13 +166,17 @@ func (t *table) onSpanAdded() {
 	if t.selected == nil {
 		return
 	}
-	traceID, svc := t.selected.Span.TraceID(), t.selected.GetServiceName()
 	idx := slices.IndexFunc(*t.store.GetFilteredSvcSpans(), func(sd *telemetry.SpanData) bool {
-		return sd.Span.TraceID() == traceID && sd.GetServiceName() == svc
+		return sameRow(sd, t.selected)
 	})
 	if row, _ := t.table.GetSelection(); idx >= 0 && row != idx+1 {
-		t.following = true
 		t.table.Select(idx+1, 0)
-		t.following = false
 	}
+}
+
+// sameRow reports whether two spans belong to the same row of the table.
+// A row is a trace and service pair. Its span can change when a better service
+// root span arrives, so the row is matched by trace ID and service name.
+func sameRow(a, b *telemetry.SpanData) bool {
+	return a.Span.TraceID() == b.Span.TraceID() && a.GetServiceName() == b.GetServiceName()
 }

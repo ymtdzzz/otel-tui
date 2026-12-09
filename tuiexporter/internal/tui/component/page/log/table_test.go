@@ -59,3 +59,25 @@ func TestTableKeepsDetailsWhenSelectedLogMoves(t *testing.T) {
 	// The selected log is the same, so the Details pane keeps its folding and scroll position.
 	assert.Same(t, tree, page.table.detail.tree)
 }
+
+func TestTableUpdatesDetailsWhenAnotherLogIsSelected(t *testing.T) {
+	_, page, screen, store := setupLogPage(t)
+	base := time.Date(2025, 11, 9, 12, 0, 0, 0, time.UTC)
+
+	newer := logAt(t, 1, base.Add(2*time.Second))
+	store.AddLog(&newer)
+	older := logAt(t, 2, base.Add(time.Second))
+	store.AddLog(&older)
+	test.Render(t, page.view, screen)
+	// The selection followed the newer log to row 3.
+	row, _ := page.table.table.GetSelection()
+	assert.Equal(t, 3, row)
+	tree := page.table.detail.tree
+
+	// The user moves the selection to a log of the older payload.
+	page.table.table.Select(1, 0)
+	test.Render(t, page.view, screen)
+
+	assert.NotSame(t, tree, page.table.detail.tree)
+	assert.Equal(t, store.GetFilteredLogByIdx(0), page.table.selected)
+}
