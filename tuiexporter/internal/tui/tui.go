@@ -22,8 +22,7 @@ const refreshInterval = 500 * time.Millisecond
 // background instead. Widgets copy the theme into their boxes when they are
 // created, so this must run before any widget is instantiated. The tview theme
 // is process-wide, so this also applies when another program embeds the
-// exporter. Only the ordinary widget background changes; the explicit colors
-// used for selection and focus are preserved.
+// exporter.
 func init() {
 	tview.Styles.PrimitiveBackgroundColor = tcell.ColorDefault
 }

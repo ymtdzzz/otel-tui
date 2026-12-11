@@ -6,6 +6,7 @@ import (
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
 	"github.com/stretchr/testify/assert"
+	"github.com/ymtdzzz/otel-tui/tuiexporter/internal/tui/component/layout"
 )
 
 // Related issue: https://github.com/ymtdzzz/otel-tui/issues/361
@@ -45,4 +46,20 @@ func TestBoxBackgroundIsTerminalDefault(t *testing.T) {
 	_, _, style, _ = screen.GetContent(bw+(sw-bw)/2, bh+(sh-bh)/2)
 	_, background, _ = style.Decompose()
 	assert.Equal(t, tcell.ColorPurple, background)
+
+	table := layout.NewSelectableTable().SetCell(0, 0, tview.NewTableCell("X"))
+	node := layout.NewTreeNode("X")
+	tree := tview.NewTreeView().SetRoot(node).SetCurrentNode(node)
+	for name, widget := range map[string]tview.Primitive{"table": table, "tree": tree} {
+		t.Run(name, func(t *testing.T) {
+			screen.Clear()
+			widget.SetRect(0, 0, bw, bh)
+			widget.Draw(screen)
+			ch, _, style, _ := screen.GetContent(0, 0)
+			fg, bg, _ := style.Decompose()
+			assert.Equal(t, 'X', ch)
+			assert.Equal(t, tcell.ColorBlack, fg)
+			assert.Equal(t, tview.Styles.PrimaryTextColor, bg)
+		})
+	}
 }

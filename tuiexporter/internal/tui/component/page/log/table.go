@@ -37,9 +37,8 @@ func newTable(
 	container := tview.NewFlex().SetDirection(tview.FlexRow)
 	container.SetTitle("Logs (o)").SetBorder(true)
 
-	t := tview.NewTable().
+	t := layout.NewSelectableTable().
 		SetBorders(false).
-		SetSelectable(true, false).
 		SetFixed(1, 0)
 
 	filter := filter.NewFilter(
