@@ -12,8 +12,8 @@ type attributeTerm struct {
 	value string
 }
 
-// filter is the parsed input of a filter box.
-type filter struct {
+// parsedFilter is the parsed input of a filter box.
+type parsedFilter struct {
 	// text is the input without its attribute terms. It is matched as one
 	// substring, as the whole input was before attribute terms existed.
 	text string
@@ -27,8 +27,8 @@ type filter struct {
 // the rest. There is no escaping. Input without attribute terms is kept as
 // typed, so plain filters match exactly as before. When attribute terms are
 // removed, the remaining words are joined with single spaces.
-func parseFilter(input string) filter {
-	var f filter
+func parseFilter(input string) parsedFilter {
+	var f parsedFilter
 	var words []string
 	for _, term := range strings.Fields(input) {
 		if key, value, ok := strings.Cut(term, "="); ok && strings.HasPrefix(key, "@") {
@@ -49,7 +49,7 @@ func parseFilter(input string) filter {
 // the maps are searched in order and the first map that has the key decides,
 // so pass the most specific attributes first (for example log record, scope,
 // then resource). Values compare as strings (pcommon.Value.AsString), exactly.
-func (f filter) matchAttributes(maps ...pcommon.Map) bool {
+func (f parsedFilter) matchAttributes(maps ...pcommon.Map) bool {
 	for _, term := range f.attributes {
 		if !matchAttribute(term, maps) {
 			return false
