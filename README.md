@@ -148,6 +148,12 @@ The clipboard feature (`y` key to copy log body) requires platform-specific tool
 
 **Note**: If clipboard tools are not available, the application will run normally but clipboard functionality will be disabled.
 
+## Filtering
+
+Press `/` on the Traces, Metrics or Logs page to filter the list. Text matches the service name and the span name, metric name or log body.
+
+On the Logs page, a term like `@session.id=abc` matches an attribute instead. A term is an attribute term only if it starts with `@` and contains `=`. The log record's attributes are checked first, then the scope's, then the resource's, and the first one that has the key decides. Values are compared as strings and must match exactly. Everything else you type is matched as one piece of text, so `checkout @session.id=abc` finds checkout logs from that session.
+
 ## TODOs
 
 There're a lot of things to do. Here are some of them:
@@ -175,6 +181,7 @@ There're a lot of things to do. Here are some of them:
 - Logs
   - [x] Display logs
   - [x] Filter logs
+  - [x] Filter logs by attributes (`@key=value`)
   - [x] Show log information
   - [x] Show logs related to a specific trace or span
 - UI
