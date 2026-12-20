@@ -955,6 +955,7 @@ github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.33.0
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.35.0/go.mod h1:Yj5vHEz/aAepZGliRJsA6uvHAVAQyEwajq9ORCHPxzM=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.38.0 h1:rmzbFS2CkHq0y2L5LkMVWm+QXjjNEXxjmhrJqga/QGk=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.38.0/go.mod h1:iIyrdhveU5Ow84ipRlxtjCOQnIM0DiqSMxuxm50xwZY=
+github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.39.0/go.mod h1:srkevHl7bfWRaV6em40MYgXWtyw0u7/eDuq/3hHXL34=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.51.0/go.mod h1:BnBReJLvVYx2CS/UHOgVz2BXKXD9wsQPxZug20nZhd0=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.51.0/go.mod h1:otE2jQekW/PqXk1Awf5lmfokJx4uwuqcj1ab5SpGeW0=
 github.com/IBM/sarama v1.43.1 h1:Z5uz65Px7f4DhI/jQqEm/tV9t8aU+JUdTyW/K/fCXpA=
@@ -1257,6 +1258,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.165.1 h1:+1ePaI3ThvDVhL/54QGRpPWRjj/hJZH1ylFe/Cy+tfw=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.165.1/go.mod h1:B4XAz1Tqo+YvuYvnS5EIfXtxXpzSAWdZpl9i0M4S+c0=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.166.0/go.mod h1:34BjWVB3Qo74aEAaVkgW/mPis+pngAlAee06UuQOqn8=
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/aws/ecsutil v0.167.0/go.mod h1:6OvS4ma/XfXR0Kn3l80gB7URasJgbjUVptiVfWGr3gM=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal v0.153.0/go.mod h1:LaREyq9MLuwwS22V0yhCJrz9adzGYS6vVdvvUScrXyA=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/datadog v0.153.0/go.mod h1:/4RXSXY8YZ9jOVu+JudovOLouQEUCHzV1Q2LZLA89D0=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics v0.153.0/go.mod h1:+qlIXDaBLIX+egj/okymUG88KSdAD8nIEHY8+tXt8+M=
@@ -1271,6 +1273,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.165.1 h1:1gKRVAZjsh1vRtc4E+jAfGwJxMdqKwMTdXysNDb9IMY=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.165.1/go.mod h1:xy4S7fAV2DXynh3dKD/LcVUXLvKYjKlWqJGQ0StnVAo=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.166.0/go.mod h1:xy4S7fAV2DXynh3dKD/LcVUXLvKYjKlWqJGQ0StnVAo=
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/k8sconfig v0.167.0/go.mod h1:qYyJQVirqTP+KBN5R34MuAE3lk4Ntc1d59Vc5O/TT7A=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.144.0/go.mod h1:7DIvSVvKNmj7464eCIzn+qiWfw8AxvGa1GHoHYfb7wg=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.146.0/go.mod h1:QSbqbATjPE3Az5oKBmtL2/VAOI1AcEjs3RWLkHS9YbM=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.151.0/go.mod h1:9zT9v0SNb3OVCpPywntWl8fWc9qhn7mqbsHrHrIIygE=
@@ -1282,6 +1285,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataprovi
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.165.1 h1:+oajH2yX74f+1ifj0mGHfmh8SvtnPlDxQQG/Zgo4NVw=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.165.1/go.mod h1:+160FY4OTgaYaCL4TeeWKDQKuW0Pp5yQr86OIoRCosE=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.166.0/go.mod h1:0bTcjYy5rcs2sK/gd0QDtflOmogQ36iHwFCqx218YZk=
+github.com/open-telemetry/opentelemetry-collector-contrib/internal/metadataproviders v0.167.0/go.mod h1:z1e+AmRU1Eo5OkEDDmw5aprtcVO/W+U41ySI7FfcHY0=
 github.com/open-telemetry/opentelemetry-collector-contrib/internal/sharedcomponent v0.153.0/go.mod h1:xgcSKATE+OQ53Wv4037pe9tgIYVGl7AJdW3x2sB1zkA=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils v0.153.0/go.mod h1:iOTnPQXQwWrmPP/f6ucHjNnlDufMjD6FBJRrRT+PdJM=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/datadog v0.153.0/go.mod h1:WPk+TO5edgL7AfWrHZP9gHn00YhB6VCunCmdeb87eNU=
@@ -1293,6 +1297,7 @@ github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.164
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.165.1 h1:EonFOvN2L/lhGJH5V0rxPEhV2rM8rksCHqLQxQcUNQs=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.165.1/go.mod h1:pxbFuJu/iyUFmyRAK3ZQZ78JskCiNsAdq1giY4ZCrOg=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.166.0/go.mod h1:EYHNFaocl4TzqJRhyYYBuUBt27/S3jaCcvDIZWW1XuQ=
+github.com/open-telemetry/opentelemetry-collector-contrib/pkg/semconvtest v0.167.0/go.mod h1:kLDzA9pZdoNdub/GfvK3HpOa38VSXveA4sSEgpbS5eA=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza v0.153.0/go.mod h1:siSHcXU/H/Ekk8Q7U52ehoWOtn02bFUZru3piYnFEVc=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/prometheus v0.153.0/go.mod h1:jLFqF0BJK6slTdAYvcXaOzAZGqbfA/f7jOhd5Hkx+qU=
 github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/zipkin v0.153.0/go.mod h1:trk+x/Cq4tl2f2WUEHFFQeqVeQSEa1V65Ymlndqbz+k=
