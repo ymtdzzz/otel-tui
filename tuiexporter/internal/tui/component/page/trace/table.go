@@ -33,9 +33,8 @@ func newTable(
 	container := tview.NewFlex().SetDirection(tview.FlexRow)
 	container.SetTitle("Traces (t)").SetBorder(true)
 
-	t := tview.NewTable().
+	t := layout.NewSelectableTable().
 		SetBorders(false).
-		SetSelectable(true, false).
 		SetSelectedFunc(onSelectTableRow).
 		SetFixed(1, 0)
 

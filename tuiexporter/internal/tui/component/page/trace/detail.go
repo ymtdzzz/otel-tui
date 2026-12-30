@@ -56,12 +56,12 @@ func (d *detail) getTraceInfoTree(spans []*telemetry.SpanData) *tview.TreeView {
 	}
 	traceID := spans[0].Span.TraceID().String()
 	sname := telemetry.GetServiceNameFromResource(spans[0].ResourceSpan.Resource())
-	root := tview.NewTreeNode(fmt.Sprintf("%s (%s)", sname, traceID))
+	root := layout.NewTreeNode(fmt.Sprintf("%s (%s)", sname, traceID))
 	tree := tview.NewTreeView().SetRoot(root).SetCurrentNode(root)
 
 	// statistics
-	statistics := tview.NewTreeNode("Statistics")
-	spanCount := tview.NewTreeNode(fmt.Sprintf("span count: %d", len(spans)))
+	statistics := layout.NewTreeNode("Statistics")
+	spanCount := layout.NewTreeNode(fmt.Sprintf("span count: %d", len(spans)))
 	statistics.AddChild(spanCount)
 
 	root.AddChild(statistics)
@@ -69,28 +69,28 @@ func (d *detail) getTraceInfoTree(spans []*telemetry.SpanData) *tview.TreeView {
 	// resource info
 	rs := spans[0].ResourceSpan
 	r := rs.Resource()
-	resource := tview.NewTreeNode("Resource")
-	rdropped := tview.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", r.DroppedAttributesCount()))
+	resource := layout.NewTreeNode("Resource")
+	rdropped := layout.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", r.DroppedAttributesCount()))
 	resource.AddChild(rdropped)
-	rschema := tview.NewTreeNode(fmt.Sprintf("schema url: %s", rs.SchemaUrl()))
+	rschema := layout.NewTreeNode(fmt.Sprintf("schema url: %s", rs.SchemaUrl()))
 	resource.AddChild(rschema)
 
-	attrs := tview.NewTreeNode("Attributes")
+	attrs := layout.NewTreeNode("Attributes")
 	layout.AppendAttrsSorted(attrs, r.Attributes())
 	resource.AddChild(attrs)
 
 	// scope info
-	scopes := tview.NewTreeNode("Scopes")
+	scopes := layout.NewTreeNode("Scopes")
 	for si := 0; si < rs.ScopeSpans().Len(); si++ {
 		ss := rs.ScopeSpans().At(si)
-		scope := tview.NewTreeNode(ss.Scope().Name())
-		sschema := tview.NewTreeNode(fmt.Sprintf("schema url: %s", ss.SchemaUrl()))
+		scope := layout.NewTreeNode(ss.Scope().Name())
+		sschema := layout.NewTreeNode(fmt.Sprintf("schema url: %s", ss.SchemaUrl()))
 		scope.AddChild(sschema)
 
-		scope.AddChild(tview.NewTreeNode(fmt.Sprintf("version: %s", ss.Scope().Version())))
-		scope.AddChild(tview.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", ss.Scope().DroppedAttributesCount())))
+		scope.AddChild(layout.NewTreeNode(fmt.Sprintf("version: %s", ss.Scope().Version())))
+		scope.AddChild(layout.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", ss.Scope().DroppedAttributesCount())))
 
-		attrs := tview.NewTreeNode("Attributes")
+		attrs := layout.NewTreeNode("Attributes")
 		layout.AppendAttrsSorted(attrs, ss.Scope().Attributes())
 		scope.AddChild(attrs)
 

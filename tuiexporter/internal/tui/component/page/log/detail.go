@@ -61,34 +61,34 @@ func (d *detail) getLogInfoTree(l *telemetry.LogData) *tview.TreeView {
 	if l == nil {
 		return tview.NewTreeView()
 	}
-	root := tview.NewTreeNode("Log")
+	root := layout.NewTreeNode("Log")
 	tree := tview.NewTreeView().SetRoot(root).SetCurrentNode(root)
 
 	// resource info
 	rl := l.ResourceLog
 	r := rl.Resource()
-	resource := tview.NewTreeNode("Resource")
-	rdropped := tview.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", r.DroppedAttributesCount()))
+	resource := layout.NewTreeNode("Resource")
+	rdropped := layout.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", r.DroppedAttributesCount()))
 	resource.AddChild(rdropped)
-	rschema := tview.NewTreeNode(fmt.Sprintf("schema url: %s", rl.SchemaUrl()))
+	rschema := layout.NewTreeNode(fmt.Sprintf("schema url: %s", rl.SchemaUrl()))
 	resource.AddChild(rschema)
 
-	attrs := tview.NewTreeNode("Attributes")
+	attrs := layout.NewTreeNode("Attributes")
 	layout.AppendAttrsSorted(attrs, r.Attributes())
 	resource.AddChild(attrs)
 
 	// scope info
-	scopes := tview.NewTreeNode("Scopes")
+	scopes := layout.NewTreeNode("Scopes")
 	sl := l.ScopeLog
 	s := sl.Scope()
-	scope := tview.NewTreeNode(s.Name())
-	sschema := tview.NewTreeNode(fmt.Sprintf("schema url: %s", sl.SchemaUrl()))
+	scope := layout.NewTreeNode(s.Name())
+	sschema := layout.NewTreeNode(fmt.Sprintf("schema url: %s", sl.SchemaUrl()))
 	scope.AddChild(sschema)
 
-	scope.AddChild(tview.NewTreeNode(fmt.Sprintf("version: %s", s.Version())))
-	scope.AddChild(tview.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", s.DroppedAttributesCount())))
+	scope.AddChild(layout.NewTreeNode(fmt.Sprintf("version: %s", s.Version())))
+	scope.AddChild(layout.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", s.DroppedAttributesCount())))
 
-	sattrs := tview.NewTreeNode("Attributes")
+	sattrs := layout.NewTreeNode("Attributes")
 	layout.AppendAttrsSorted(sattrs, s.Attributes())
 	scope.AddChild(sattrs)
 
@@ -96,10 +96,10 @@ func (d *detail) getLogInfoTree(l *telemetry.LogData) *tview.TreeView {
 	resource.AddChild(scopes)
 
 	// log body
-	record := tview.NewTreeNode("LogRecord")
+	record := layout.NewTreeNode("LogRecord")
 
 	traceID := l.Log.TraceID().String()
-	traceNode := tview.NewTreeNode(fmt.Sprintf("trace id: %s", traceID))
+	traceNode := layout.NewTreeNode(fmt.Sprintf("trace id: %s", traceID))
 	if d.tcache != nil {
 		if _, ok := d.tcache.GetSpansByTraceID(traceID); ok {
 			traceNode.SetText("(🔗)" + traceNode.GetText())
@@ -112,28 +112,28 @@ func (d *detail) getLogInfoTree(l *telemetry.LogData) *tview.TreeView {
 	record.AddChild(traceNode)
 
 	spanID := l.Log.SpanID().String()
-	spanNode := tview.NewTreeNode(fmt.Sprintf("span id: %s", spanID))
+	spanNode := layout.NewTreeNode(fmt.Sprintf("span id: %s", spanID))
 	record.AddChild(spanNode)
 
 	timestamp := datetime.GetFullTime(l.Log.Timestamp().AsTime())
-	record.AddChild(tview.NewTreeNode(fmt.Sprintf("timestamp: %s", timestamp)))
+	record.AddChild(layout.NewTreeNode(fmt.Sprintf("timestamp: %s", timestamp)))
 
 	otimestamp := datetime.GetFullTime(l.Log.ObservedTimestamp().AsTime())
-	record.AddChild(tview.NewTreeNode(fmt.Sprintf("observed timestamp: %s", otimestamp)))
+	record.AddChild(layout.NewTreeNode(fmt.Sprintf("observed timestamp: %s", otimestamp)))
 
-	body := tview.NewTreeNode(fmt.Sprintf("body: %s", l.Log.Body().AsString()))
+	body := layout.NewTreeNode(fmt.Sprintf("body: %s", l.Log.Body().AsString()))
 	record.AddChild(body)
 
-	severity := tview.NewTreeNode(fmt.Sprintf("severity: %s (%d)", l.Log.SeverityText(), l.Log.SeverityNumber()))
+	severity := layout.NewTreeNode(fmt.Sprintf("severity: %s (%d)", l.Log.SeverityText(), l.Log.SeverityNumber()))
 	record.AddChild(severity)
 
-	flags := tview.NewTreeNode(fmt.Sprintf("flags: %d", l.Log.Flags()))
+	flags := layout.NewTreeNode(fmt.Sprintf("flags: %d", l.Log.Flags()))
 	record.AddChild(flags)
 
-	ldropped := tview.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", l.Log.DroppedAttributesCount()))
+	ldropped := layout.NewTreeNode(fmt.Sprintf("dropped attributes count: %d", l.Log.DroppedAttributesCount()))
 	record.AddChild(ldropped)
 
-	lattrs := tview.NewTreeNode("Attributes")
+	lattrs := layout.NewTreeNode("Attributes")
 	layout.AppendAttrsSorted(lattrs, l.Log.Attributes())
 	record.AddChild(lattrs)
 

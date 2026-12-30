@@ -19,7 +19,7 @@ func AppendAttrsSorted(parent *tview.TreeNode, attrs pcommon.Map) {
 
 	for _, k := range keys {
 		v, _ := attrs.Get(k)
-		attr := tview.NewTreeNode(fmt.Sprintf("%s: %s", k, v.AsString()))
+		attr := NewTreeNode(fmt.Sprintf("%s: %s", k, v.AsString()))
 		parent.AddChild(attr)
 	}
 }

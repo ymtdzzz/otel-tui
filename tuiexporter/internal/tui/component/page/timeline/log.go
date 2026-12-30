@@ -23,7 +23,7 @@ func newLogPane(
 	commands *tview.TextView,
 	lcache *telemetry.LogCache,
 ) *logPane {
-	container := tview.NewTable().SetBorders(false).SetSelectable(true, false)
+	container := layout.NewSelectableTable().SetBorders(false)
 
 	return &logPane{
 		commands:  commands,
